@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manikant — Product Design & Development</title>
+  <meta name="description" content="Professional portfolio and services — Product design, web development, branding." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#06b6d4; /* teal */
+      --glass: rgba(255,255,255,0.04);
+      --max-width:1200px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#041026 0%,#071427 60%);color:#e6eef6}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-width);margin:0 auto;padding:24px}
+
+    header{backdrop-filter: blur(6px);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:12px;margin-top:12px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:800}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+    nav a{color:var(--muted);font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:48px 0}
+    .hero-left h1{font-size:clamp(28px,4.5vw,44px);line-height:1.02;margin:0}
+    .lead{color:var(--muted);margin-top:10px;font-size:16px}
+    .cta{margin-top:20px;display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:10px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:var(--accent);color:#042026}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+
+    /* Stats */
+    .stats{display:flex;gap:12px;margin-top:20px}
+    .stat{flex:1;text-align:center}
+    .stat h3{margin:6px 0;color:var(--accent)}
+    .stat p{margin:0;color:var(--muted)}
+
+    /* Portfolio grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+    .proj{border-radius:10px;overflow:hidden;background:var(--glass);min-height:160px;display:flex;flex-direction:column}
+    .proj img{width:100%;height:150px;object-fit:cover}
+    .proj .pcontent{padding:12px}
+    .tag{display:inline-block;padding:6px 8px;border-radius:999px;font-size:12px;background:rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+    .service{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .service h4{margin:10px 0}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr 420px;gap:24px;margin-top:28px}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:140px;resize:vertical}
+
+    footer{margin-top:40px;padding:24px;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width:600px){
+      nav ul{display:none}
+      .mobile-toggle{display:block}
+      .grid{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr}
+    }
+    .mobile-toggle{display:none;background:transparent;border:0;color:var(--muted);font-weight:700}
+    .mobile-menu{display:none}
+    .show{display:block}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">MV</div>
+          <div>
+            <div style="font-weight:700">Manikant</div>
+            <div class="muted" style="font-size:12px">Product Designer & Frontend Engineer</div>
+          </div>
+        </div>
+
+        <nav>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-ghost">Resume</button>
+          
+          <button class="mobile-toggle" id="toggle">☰</button>
+        </div>
+      </div>
+      <div class="mobile-menu card" id="mobileMenu" style="margin-top:12px;display:none;padding:12px">
+        <a href="#about" style="display:block;padding:8px 0">About</a>
+        <a href="#work" style="display:block;padding:8px 0">Work</a>
+        <a href="#services" style="display:block;padding:8px 0">Services</a>
+        <a href="#contact" style="display:block;padding:8px 0">Contact</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <h1>Designing beautiful products & fast, accessible websites.</h1>
+          <p class="lead">I help companies and startups ship delightful user experiences and reliable frontend systems. I focus on clarity, performance, and measurable business impact.</p>
+          <div class="cta">
+            <a href="#contact" class="btn btn-primary">Order web development</a>
+            <a href="#work" class="btn btn-ghost">See portfolio</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <h3>120+</h3>
+              <p class="muted">Projects completed</p>
+            </div>
+            <div class="stat">
+              <h3>8 yrs</h3>
+              <p class="muted">Experience</p>
+            </div>
+            <div class="stat">
+              <h3>50+</h3>
+              <p class="muted">Satisfied clients</p>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="work example image" style="width:100%;border-radius:8px;display:block;">
+            <div style="padding:12px">
+              <h3 style="margin:6px 0">Selected project — Redesign</h3>
+              <p class="muted" style="margin:0">A redesign that increased conversion by 27% for an e‑commerce brand.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" style="margin-top:6px">
+        <div class="card">
+          <div style="display:flex;gap:18px;align-items:center">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop&ixlib=rb-4.0.3&s=1234" alt="avatar" style="width:110px;height:110px;border-radius:12px;object-fit:cover">
+            <div>
+              <h2 style="margin:0">About me</h2>
+              <p class="muted" style="margin-top:6px">I’m Manikant — a product designer & frontend engineer. I build web products that are fast, accessible and delightful. I specialize in design systems, React, and high-performance frontend architectures.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <h3 style="margin-top:20px">Selected work</h3>
+        <div class="grid">
+          <article class="proj card">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="project 1">
+            <div class="pcontent">
+              <span class="tag">UI/UX</span>
+              <h4 style="margin:8px 0">E‑commerce redesign</h4>
+              <p class="muted">Checkout flow redesign for a fashion brand, improving AOV & retention.</p>
+            </div>
+          </article>
+
+          <article class="proj card">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="project 2">
+            <div class="pcontent">
+              <span class="tag">Frontend</span>
+              <h4 style="margin:8px 0">Design system</h4>
+              <p class="muted">Component library and tokens powering multiple products.</p>
+            </div>
+          </article>
+
+          <article class="proj card">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="project 3">
+            <div class="pcontent">
+              <span class="tag">Research</span>
+              <h4 style="margin:8px 0">Onboarding optimization</h4>
+              <p class="muted">User research and funnel improvements for an onboarding flow.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="services">
+        <h3 style="margin-top:20px">Services</h3>
+        <div class="services">
+          <div class="service card">
+            <h4>Product design</h4>
+            <p class="muted">Research, wireframes, prototypes, and design systems.</p>
+          </div>
+          <div class="service card">
+            <h4>Web development</h4>
+            <p class="muted">Responsive frontend, React, performance and accessibility.</p>
+          </div>
+          <div class="service card">
+            <h4>Consulting</h4>
+            <p class="muted">Product strategy, growth experiments and design ops.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="card">
+          <h3>Contact</h3>
+          <p class="muted">Order me for website making. Send a message and I’ll get back within 48 hours.</p>
+          <form id="contactForm" onsubmit="return false">
+            <input type="text" id="name" placeholder="Your name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="text" id="subject" placeholder="Subject">
+            <textarea id="message" placeholder="Message..." required></textarea>
+            <div style="display:flex;gap:10px">
+              <button class="btn btn-primary" id="sendBtn">Send message</button>
+              <button class="btn btn-ghost" type="reset">Reset</button>
+            </div>
+            <p id="formMsg" style="margin:0;color:var(--muted);font-size:14px"></p>
+          </form>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h4>Get in touch</h4>
+            <p class="muted">Email: <a href="mailto:manikantkashyap21@gmail.com">manikantkashyap21@gmail.com</a></p>
+            <p class="muted">Location: Muzaffarpur,Bihar,India</p>
+
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <a class="tag" href="#">Instragram</a>
+              <a class="tag" href="#">Twitter</a>
+              <a class="tag" href="#">GitHub</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> Jane Doe — Built with care.</div>
+    </footer>
+  </div>
+
+  <script>
+    // small interactions
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.getElementById('toggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    toggle && toggle.addEventListener('click', () => {
+      mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // form "send" imitation with basic validation
+    const form = document.getElementById('contactForm');
+    const sendBtn = document.getElementById('sendBtn');
+    const formMsg = document.getElementById('formMsg');
+
+    sendBtn.addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        formMsg.textContent = 'Please fill required fields.';
+        return;
+      }
+      // simulate sending
+      formMsg.textContent = 'Sending...';
+      setTimeout(()=>{
+        formMsg.textContent = 'Message sent! I will reply soon.';
+        form.reset();
+      },800);
+    });
+
+    // smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',(e)=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
